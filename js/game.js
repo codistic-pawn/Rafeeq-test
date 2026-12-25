@@ -132,7 +132,7 @@ function renderActions(u,t){
     for(const type of Object.keys(BUILDINGS)){const b=BUILDINGS[type];if(type==="tower"&&t.terrain==="water")continue;box.append(actionButton(b.icon+"  Build "+b.name,costText(b.cost),!canAfford(b.cost),()=>build(t,type),b.description))}
   }
   if(t.owner==="player"&&t.site==="capital"){
-    for(const type of Object.keys(UNIT)){const udata=UNIT[type];box.append(actionButton(udata.icon+"  Recruit "+udata.name,costText(udata.cost),!canAfford(udata.cost)||!!occupant,()=>recruit(type,t),udata.hp+" HP · "+udata.attack+" ATK))}
+    for(const type of Object.keys(UNIT)){const udata=UNIT[type];box.append(actionButton(udata.icon+"  Recruit "+udata.name,costText(udata.cost),!canAfford(udata.cost)||!!occupant,()=>recruit(type,t),udata.hp+" HP · "+udata.attack+" ATK"))}
   }
   if(!box.children.length)box.innerHTML='<p class="muted">No command available here. Capture settlements to expand your options.</p>';
 }
