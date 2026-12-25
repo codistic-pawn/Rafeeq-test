@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101a1b">
+  <meta name="description" content="Crownfall — a turn-based kingdom strategy game. Claim the province, command your troops, and take the rival keep.">
+  <title>CROWNFALL — The Last Province</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain"></div>
+  <main id="app">
+    <section id="title-screen" class="title-screen">
+      <div class="title-mark">✦ &nbsp; THE NORTHERN REACH &nbsp; ✦</div>
+      <div class="title-rule"></div>
+      <p class="eyebrow">A TURN-BASED KINGDOM STRATEGY</p>
+      <h1>CROWN<span>FALL</span></h1>
+      <p class="subtitle">THE LAST PROVINCE</p>
+      <p class="intro-copy">The old crown is broken. Two banners remain.<br>One province will decide who rules what is left.</p>
+      <div class="title-stats">
+        <span><b>01</b> COMMAND</span><span><b>02</b> EXPAND</span><span><b>03</b> CONQUER</span>
+      </div>
+      <button id="start-button" class="primary-button">ENTER THE PROVINCE <span>↗</span></button>
+      <p class="title-foot">NO ALLIES. NO SECOND CHANCES.</p>
+    </section>
+
+    <section id="game-screen" class="game-screen hidden">
+      <header class="topbar">
+        <div class="brand"><span class="brand-symbol">✦</span><div><strong>CROWNFALL</strong><small>THE LAST PROVINCE</small></div></div>
+        <div class="turn-block"><span class="eyebrow">PROVINCE CYCLE</span><strong id="turn-number">01</strong></div>
+        <button id="sound-button" class="icon-button" aria-label="Toggle sound">♫</button>
+      </header>
+
+      <section class="resource-strip">
+        <div class="resource"><span class="resource-icon gold">◆</span><div><small>COIN</small><strong id="gold-value">0</strong></div><em id="gold-rate">+0</em></div>
+        <div class="resource"><span class="resource-icon food">✣</span><div><small>GRAIN</small><strong id="food-value">0</strong></div><em id="food-rate">+0</em></div>
+        <div class="resource"><span class="resource-icon iron">⬡</span><div><small>IRON</small><strong id="iron-value">0</strong></div><em id="iron-rate">+0</em></div>
+        <div class="resource"><span class="resource-icon renown">✧</span><div><small>RENOWN</small><strong id="renown-value">0</strong></div><em>GLORY</em></div>
+      </section>
+
+      <section class="objective-bar">
+        <div><span class="live-dot"></span><span id="objective-text">OBJECTIVE: CLAIM THE PROVINCE</span></div>
+        <span id="phase-label">YOUR COUNCIL</span>
+      </section>
+
+      <section class="battle-layout">
+        <div class="map-column">
+          <div class="map-heading"><div><span class="eyebrow">THE NORTHERN REACH</span><h2>WAR MAP</h2></div><span class="map-coords">N · 47° / E · 12°</span></div>
+          <div id="game-map" class="game-map" role="grid" aria-label="Province strategy map"></div>
+          <div class="map-legend">
+            <span><i class="legend-dot own"></i> YOUR DOMAIN</span><span><i class="legend-dot rival"></i> RIVAL</span><span><i class="legend-dot neutral"></i> UNCLAIMED</span>
+          </div>
+        </div>
+
+        <aside class="side-panel">
+          <section class="panel-card status-card">
+            <div class="panel-kicker">FIELD REPORT <span id="season-label">EARLY THAW</span></div>
+            <h3 id="selected-title">The Province</h3>
+            <p id="selected-description">Select a territory, settlement, or unit to inspect it.</p>
+            <div id="selected-stats" class="selected-stats"></div>
+          </section>
+          <section class="panel-card action-card">
+            <div class="panel-kicker">COMMAND</div>
+            <div id="action-list" class="action-list"><p class="muted">Awaiting orders…</p></div>
+          </section>
+          <section class="panel-card log-card">
+            <div class="panel-kicker">COUNCIL CHRONICLE <span>RECENT</span></div>
+            <div id="event-log" class="event-log"></div>
+          </section>
+          <button id="end-turn-button" class="end-turn-button">END YOUR TURN <span>→</span></button>
+        </aside>
+      </section>
+      <footer class="game-footer"><span>© THE NORTHERN REACH</span><span>EVERY DECISION HAS A COST</span><button id="restart-button">ABANDON CAMPAIGN</button></footer>
+    </section>
+
+    <section id="result-screen" class="result-screen hidden">
+      <div class="result-emblem" id="result-emblem">✦</div>
+      <p class="eyebrow" id="result-kicker">THE PROVINCE REMEMBERS</p>
+      <h2 id="result-title">VICTORY</h2>
+      <p id="result-copy"></p>
+      <div id="result-summary" class="result-summary"></div>
+      <button id="play-again-button" class="primary-button">RETURN TO THE PROVINCE <span>↗</span></button>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="js/game.js"></script>
+</body>
+</html>
