@@ -1,4 +1,4 @@
-name: Deploy Crownfall to GitHub Pages
+name: Deploy Hollowlight to GitHub Pages
 
 on:
   push:

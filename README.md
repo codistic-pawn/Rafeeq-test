@@ -1,30 +1,24 @@
-# CROWNFALL — The Last Province
+# HOLLOWLIGHT — The Last Ember
 
-A compact, turn-based kingdom strategy game built for the browser.
+A compact, hand-crafted browser platform adventure built for desktop and mobile.
 
 ## Play
+Open the GitHub Pages site after the first successful deployment:
+https://codistic-pawn.github.io/Rafeeq-test/
 
-Open the GitHub Pages site once Pages deployment is enabled for this repository.
+## Controls
+- Move: A / D or Left / Right arrows
+- Jump: Space, W, or Up arrow
+- Pause: Escape or the pause button
+- Touch devices: on-screen left, right, and jump controls
 
-## How to play
-
-- Select one of your units, then choose a highlighted tile to move.
-- Move beside neutral landmarks and claim them, or use the Claim command from an adjacent tile.
-- Villages generate coin, iron deposits generate iron, and shrines grant renown.
-- Select a tile in your domain to build farms, mines, markets, or watchtowers.
-- Select your keep to recruit militia, rangers, and knights.
-- Units can attack adjacent rival troops. Hills help defenders.
-- End your turn to collect income and let the rival council act.
-
-## Victory
-
-Capture the Ashen Keep at (7, 7), or claim five non-capital landmarks. If the rival captures your Sunward Keep at (1, 1), the campaign is lost.
+## Gameplay
+Explore three atmospheric areas, collect every ember shard in each area, avoid hazards, defeat roaming shades by landing on them, activate checkpoints, and reach the sealed gate.
 
 ## Project structure
-
-- `index.html` — game shell and interface
-- `styles.css` — responsive visual design
-- `js/game.js` — map generation, turn system, economy, combat, rival AI, and rendering
+- `index.html` — page structure and HUD
+- `styles.css` — responsive layout and touch controls
+- `js/game.js` — canvas renderer, physics, levels, enemies, collectibles, and game state
 - `.github/workflows/pages.yml` — GitHub Pages deployment
 
-No backend or external game service is required.
+No external game engine or backend is required. The game is designed to run as a static site.

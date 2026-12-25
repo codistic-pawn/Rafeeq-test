@@ -2,91 +2,44 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101a1b">
-  <meta name="description" content="Crownfall — a turn-based kingdom strategy game. Claim the province, command your troops, and take the rival keep.">
-  <title>CROWNFALL — The Last Province</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#101522">
+  <meta name="description" content="Hollowlight — a hand-crafted platform adventure.">
+  <title>HOLLOWLIGHT — The Last Ember</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="grain"></div>
-  <main id="app">
-    <section id="title-screen" class="title-screen">
-      <div class="title-mark">✦ &nbsp; THE NORTHERN REACH &nbsp; ✦</div>
-      <div class="title-rule"></div>
-      <p class="eyebrow">A TURN-BASED KINGDOM STRATEGY</p>
-      <h1>CROWN<span>FALL</span></h1>
-      <p class="subtitle">THE LAST PROVINCE</p>
-      <p class="intro-copy">The old crown is broken. Two banners remain.<br>One province will decide who rules what is left.</p><p class="intro-copy">Claim landmarks. Build your economy. Raise an army.<br>Take the rival keep before your own falls.</p>
-      <div class="title-stats">
-        <span><b>01</b> COMMAND</span><span><b>02</b> EXPAND</span><span><b>03</b> CONQUER</span>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Hollowlight home"><span class="brand-mark">✦</span><span>HOLLOWLIGHT</span></a>
+      <div class="top-actions"><span class="chapter">THE LAST EMBER</span><button id="soundBtn" class="icon-btn" aria-label="Toggle sound">♪</button><button id="pauseBtn" class="icon-btn" aria-label="Pause game">Ⅱ</button></div>
+    </header>
+    <section class="game-wrap">
+      <div class="hud">
+        <div class="hud-left"><span class="hud-label">EMBER SHARDS</span><strong id="shards">0 / 8</strong></div>
+        <div class="level-name" id="levelName">THE QUIET WOODS</div>
+        <div class="hud-right"><span class="hud-label">HEARTS</span><strong id="hearts">♥ ♥ ♥</strong></div>
       </div>
-      <button id="start-button" class="primary-button">ENTER THE PROVINCE <span>↗</span></button>
-      <p class="title-foot">NO ALLIES. NO SECOND CHANCES.</p>
-    </section>
-
-    <section id="game-screen" class="game-screen hidden">
-      <header class="topbar">
-        <div class="brand"><span class="brand-symbol">✦</span><div><strong>CROWNFALL</strong><small>THE LAST PROVINCE</small></div></div>
-        <div class="turn-block"><span class="eyebrow">PROVINCE CYCLE</span><strong id="turn-number">01</strong></div>
-        <button id="sound-button" class="icon-button" aria-label="Toggle sound">♫</button>
-      </header>
-
-      <section class="resource-strip">
-        <div class="resource"><span class="resource-icon gold">◆</span><div><small>COIN</small><strong id="gold-value">0</strong></div><em id="gold-rate">+0</em></div>
-        <div class="resource"><span class="resource-icon food">✣</span><div><small>GRAIN</small><strong id="food-value">0</strong></div><em id="food-rate">+0</em></div>
-        <div class="resource"><span class="resource-icon iron">⬡</span><div><small>IRON</small><strong id="iron-value">0</strong></div><em id="iron-rate">+0</em></div>
-        <div class="resource"><span class="resource-icon renown">✧</span><div><small>RENOWN</small><strong id="renown-value">0</strong></div><em>GLORY</em></div>
-      </section>
-
-      <section class="objective-bar">
-        <div><span class="live-dot"></span><span id="objective-text">OBJECTIVE: CLAIM THE PROVINCE</span></div>
-        <span id="phase-label">YOUR COUNCIL</span>
-      </section>
-
-      <section class="battle-layout">
-        <div class="map-column">
-          <div class="map-heading"><div><span class="eyebrow">THE NORTHERN REACH</span><h2>WAR MAP</h2></div><span class="map-coords">N · 47° / E · 12°</span></div>
-          <div id="game-map" class="game-map" role="grid" aria-label="Province strategy map"></div>
-          <div class="map-legend">
-            <span><i class="legend-dot own"></i> YOUR DOMAIN</span><span><i class="legend-dot rival"></i> RIVAL</span><span><i class="legend-dot neutral"></i> UNCLAIMED</span>
+      <div class="canvas-frame">
+        <canvas id="game" width="960" height="540" aria-label="Hollowlight platform game"></canvas>
+        <div id="overlay" class="overlay">
+          <div class="title-card">
+            <div class="eyebrow">A SMALL PLATFORM ADVENTURE</div>
+            <h1 id="overlayTitle">HOLLOWLIGHT</h1>
+            <p id="overlayText">When the lanterns went dark, the old paths disappeared. Find the ember shards. Bring the light home.</p>
+            <button id="startBtn" class="primary-btn">BEGIN THE JOURNEY <span>→</span></button>
+            <div class="hint">MOVE <b>A / D</b> OR <b>← →</b> &nbsp; JUMP <b>SPACE</b> / <b>↑</b></div>
           </div>
         </div>
-
-        <aside class="side-panel">
-          <section class="panel-card status-card">
-            <div class="panel-kicker">FIELD REPORT <span id="season-label">EARLY THAW</span></div>
-            <h3 id="selected-title">The Province</h3>
-            <p id="selected-description">Select a territory, settlement, or unit to inspect it.</p>
-            <div id="selected-stats" class="selected-stats"></div>
-          </section>
-          <section class="panel-card action-card">
-            <div class="panel-kicker">COMMAND</div>
-            <div id="action-list" class="action-list"><p class="muted">Awaiting orders…</p></div>
-          </section>
-          <section class="panel-card log-card">
-            <div class="panel-kicker">COUNCIL CHRONICLE <span>RECENT</span></div>
-            <div id="event-log" class="event-log"></div>
-          </section>
-          <button id="end-turn-button" class="end-turn-button">END YOUR TURN <span>→</span></button>
-        </aside>
-      </section>
-      <footer class="game-footer"><span>© THE NORTHERN REACH</span><span>EVERY DECISION HAS A COST</span><button id="restart-button">ABANDON CAMPAIGN</button></footer>
+      </div>
+      <div class="mobile-controls" aria-label="Touch controls">
+        <div class="move-controls"><button data-control="left" aria-label="Move left">←</button><button data-control="right" aria-label="Move right">→</button></div>
+        <button data-control="jump" class="jump-control" aria-label="Jump">JUMP</button>
+      </div>
+      <footer class="bottom-bar"><span id="status">A quiet world waits beyond the trees.</span><span>WASD / ARROWS · SPACE TO JUMP</span></footer>
     </section>
-
-    <section id="result-screen" class="result-screen hidden">
-      <div class="result-emblem" id="result-emblem">✦</div>
-      <p class="eyebrow" id="result-kicker">THE PROVINCE REMEMBERS</p>
-      <h2 id="result-title">VICTORY</h2>
-      <p id="result-copy"></p>
-      <div id="result-summary" class="result-summary"></div>
-      <button id="play-again-button" class="primary-button">RETURN TO THE PROVINCE <span>↗</span></button>
-    </section>
+    <div class="footer-note">A JOURNEY THROUGH THE DIMMING</div>
   </main>
-  <div id="toast" class="toast" role="status"></div>
   <script src="js/game.js"></script>
 </body>
 </html>
