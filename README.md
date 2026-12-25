@@ -4,7 +4,7 @@ A compact, hand-crafted browser platform adventure built for desktop and mobile.
 
 ## Play
 Open the GitHub Pages site after the first successful deployment:
-https://codistic-pawn.github.io/Rafeeq-test/
+https://codistic-pawn.github.io/playground/
 
 ## Controls
 - Move: A / D or Left / Right arrows
