@@ -156,7 +156,7 @@ function moveUnit(u,x,y){
   if(!state.reachable.includes(key(x,y)))return toast("That ground is beyond this unit's reach.");
   u.x=x;u.y=y;u.moved=true;u.acted=true;
   if(dest.owner==="enemy"&&!dest.site){dest.owner=null}
-  if(dest.site&&dest.owner===null){dest.owner="player";state.resources.renown+=dest.site==="shrine"?2:1;addLog("Your troops secure a "+dest.site+".")}
+  if(dest.site&&dest.owner!=="player"){const taken=dest.owner==="enemy";dest.owner="player";state.resources.renown+=dest.site==="shrine"?2:1;addLog((taken?"Your troops capture the rival-held ":"Your troops secure a ")+dest.site+".")}
   state.selected={kind:"unit",id:u.id};state.reachable=[];beep(390,.06);render();checkVictory();
 }
 function onMapClick(x,y){
